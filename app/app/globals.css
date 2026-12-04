@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #20231f;
+  background: #f7f7f4;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.construction-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px;
+  place-items: center;
+  text-align: center;
+}
+
+.construction-content {
+  max-width: 600px;
+}
+
+.construction-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 24px;
+  color: #62685f;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.construction-status-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a4ad7a;
+}
+
+.construction-content h1 {
+  margin: 0;
+  font-size: clamp(36px, 7vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.construction-description {
+  margin: 20px 0 0;
+  color: #6b7068;
+  font-size: clamp(16px, 2.5vw, 18px);
+  line-height: 1.6;
+}
