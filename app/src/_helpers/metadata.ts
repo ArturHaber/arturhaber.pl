@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { LOCALES, type Locale } from '@api/types/common'
+import { LOCALES, type Locale } from '@/types/common'
 import { localizePath } from '@/_helpers/links'
 
 const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Artur Haber – Frontend Developer' }

@@ -3,10 +3,6 @@ import { NextResponse, type NextRequest } from 'next/server'
 const DEFAULT_LOCALE = 'pl'
 const PREFIXED_LOCALES = ['en']
 
-/**
- * Polish is served without a prefix ("/", "/contact"), English under "/en".
- * Internally every page lives in app/[locale], so unprefixed paths are rewritten to "/pl/...".
- */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 

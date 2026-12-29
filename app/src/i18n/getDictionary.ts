@@ -1,4 +1,4 @@
-import type { Locale } from '@api/types/common'
+import type { Locale } from '@/types/common'
 import en from './dictionaries/en'
 import pl, { type Dictionary } from './dictionaries/pl'
 

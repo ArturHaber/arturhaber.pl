@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-geist-mono',
   display: 'swap',
-  // Only used for small labels, so it does not need to block the first render.
+
   preload: false,
 })
 

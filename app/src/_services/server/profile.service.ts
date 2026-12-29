@@ -1,14 +1,16 @@
 import { cacheLife, cacheTag } from 'next/cache'
-import { findProfile } from '@api/repositories/profile.repository'
-import type { Locale } from '@api/types/common'
-import type { Profile } from '@api/types/profile'
+import type { Locale } from '@/types/common'
+import type { Profile } from '@/types/profile'
+import { fetchApi } from '@/_helpers/server/fetchApi'
+
+const PATH = '/api/profile'
 
 async function get(locale: Locale): Promise<Profile> {
   'use cache'
   cacheLife('days')
   cacheTag('profile', `profile:${locale}`)
 
-  return findProfile(locale)
+  return fetchApi<Profile>(PATH, locale)
 }
 
 export const profileService = {

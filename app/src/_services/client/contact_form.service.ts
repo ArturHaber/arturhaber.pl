@@ -1,9 +1,10 @@
 import { handleApiResponse } from '@/_helpers/handleApiResponse'
-import type { ContactMessage, ContactViolation } from '@api/types/contact'
+import type { Locale } from '@/types/common'
+import type { ContactMessage, ContactViolation } from '@/types/contact'
 
 const SEND_PATH = '/api/contact'
 
-async function send(message: ContactMessage & { website: string }) {
+async function send(message: ContactMessage & { website: string; locale: Locale; recaptchaToken: string | null }) {
   const response = await fetch(SEND_PATH, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', accept: 'application/json' },

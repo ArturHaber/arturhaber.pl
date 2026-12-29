@@ -1,4 +1,4 @@
-import type { ApiResponse } from '@api/http/response'
+import type { ApiResponse } from '@/types/api'
 
 export class ApiRequestError<V = unknown> extends Error {
   constructor(
