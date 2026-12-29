@@ -49,7 +49,8 @@ final class ContactMailer
                 ->to($to)
                 ->replyTo(new Address($contact->email, $this->singleLine($contact->name)))
                 ->subject(sprintf($copy['subject'], $this->singleLine($contact->name)))
-                ->text(sprintf("%s\n%s\n\n%s", $this->singleLine($contact->name), $contact->email, $contact->message)),
+                ->text(sprintf("%s\n%s\n\n%s", $this->singleLine($contact->name), $contact->email, $contact->message))
+                ->html(MailTemplate::notification($this->singleLine($contact->name), $contact->email, $contact->message, $locale)),
         );
 
         try {
@@ -59,7 +60,8 @@ final class ContactMailer
                     ->to(new Address($contact->email, $this->singleLine($contact->name)))
                     ->replyTo($to)
                     ->subject($copy['confirmSubject'])
-                    ->text(sprintf($copy['confirmBody'], $this->singleLine($contact->name), $contact->message)),
+                    ->text(sprintf($copy['confirmBody'], $this->singleLine($contact->name), $contact->message))
+                    ->html(MailTemplate::confirmation($this->singleLine($contact->name), $contact->message, $locale)),
             );
         } catch (TransportExceptionInterface $exception) {
             error_log('Confirmation e-mail failed: ' . $exception->getMessage());
