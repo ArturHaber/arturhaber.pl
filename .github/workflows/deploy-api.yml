@@ -52,4 +52,4 @@ jobs:
           put composer.lock
           EOF
           sed -i 's/^ *//' batch.txt
-          sshpass -e sftp -v -o ConnectTimeout=20 -o PreferredAuthentications=password -o StrictHostKeyChecking=yes -b batch.txt "$OVH_USER@$OVH_HOST"
+          sshpass -e sftp -v -o ConnectTimeout=20 -o PreferredAuthentications=password -o StrictHostKeyChecking=yes "$OVH_USER@$OVH_HOST" < batch.txt
