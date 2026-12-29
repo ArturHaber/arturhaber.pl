@@ -126,14 +126,14 @@ export default function MobileMenuClient({ links, labels }: Props) {
         data-lenis-prevent
         className="fixed inset-0 -z-10 h-dvh overflow-y-auto bg-paper"
       >
-        <nav aria-label={labels.menu} className="container-page flex min-h-full flex-col justify-center pb-12 pt-24">
+        <nav aria-label={labels.menu} className="container-page flex min-h-full flex-col justify-center pb-12 pt-32">
           <ul className="space-y-1">
             {links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-line py-5 font-serif text-5xl leading-none tracking-tight"
+                  className="block border-b border-line py-5 font-serif text-3xl leading-none tracking-tight wrap-break-word sm:text-5xl"
                 >
                   {link.label}
                 </Link>

@@ -23,7 +23,7 @@ export default function Header({ locale, dictionary }: Props) {
 
   return (
     <HeaderShellClient>
-      <div className="container-page flex h-16 items-center justify-between gap-6">
+      <div className="container-page flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2">
         <Link
           href={home}
           aria-label={`Artur Haber – ${dictionary.nav.home}`}
@@ -32,7 +32,7 @@ export default function Header({ locale, dictionary }: Props) {
           Artur Haber
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-6">
+        <div className="ml-auto flex items-center gap-3 sm:gap-6">
           <nav aria-label={dictionary.nav.label}>
             <ul className="flex items-center gap-5 text-sm">
               {sectionLinks.map((link) => (

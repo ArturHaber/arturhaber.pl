@@ -89,7 +89,7 @@ export default function AccessibilityClient({ labels }: Props) {
   }
 
   return (
-    <div ref={wrapperRef} className="relative">
+    <div ref={wrapperRef} className="md:relative">
       <button
         ref={triggerRef}
         type="button"
@@ -119,7 +119,7 @@ export default function AccessibilityClient({ labels }: Props) {
           id={panelId}
           role="group"
           aria-label={labels.title}
-          className="absolute top-full right-0 z-50 mt-2 w-72 rounded-2xl border border-line bg-paper p-4 shadow-lg"
+          className="absolute inset-x-4 top-full z-50 mt-2 rounded-2xl border border-line bg-paper p-4 shadow-lg md:inset-x-auto md:right-0 md:w-72"
         >
           <p className="eyebrow" id={`${panelId}-font`}>
             {labels.fontSize}
