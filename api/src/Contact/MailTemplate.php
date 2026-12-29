@@ -43,7 +43,11 @@ final class MailTemplate
             . '<p style="margin:0 0 24px;font-size:16px;line-height:1.6;">' . $lead . '</p>'
             . '<p style="margin:0 0 8px;font-size:13px;color:#777;">' . $label . '</p>'
             . '<div style="margin:0 0 32px;padding-left:14px;border-left:2px solid #ccc;font-size:15px;line-height:1.6;color:#555;">' . nl2br(self::e($message), false) . '</div>'
-            . '<p style="margin:0;font-size:16px;line-height:1.6;">' . $regards . '<br>Artur</p>'
+            . '<p style="margin:0 0 12px;font-size:16px;line-height:1.6;">' . $regards . '</p>'
+            . '<table role="presentation" cellpadding="0" cellspacing="0"><tr>'
+            . '<td style="padding-right:14px;"><img src="https://arturhaber.pl/img/artur-haber-mail.jpg" width="64" height="64" alt="Artur Haber" style="display:block;width:64px;height:64px;border-radius:50%;"></td>'
+            . '<td style="font-size:14px;line-height:1.5;"><span style="font-family:' . self::FONT . ';font-size:18px;">Artur Haber</span><br><span style="color:#777;">Frontend Developer</span><br><a href="https://arturhaber.pl" style="color:#1a3bd1;text-decoration:none;">arturhaber.pl</a></td>'
+            . '</tr></table>'
             . '<p style="margin:40px 0 0;font-size:12px;line-height:1.5;color:#999;">' . $footer . '</p>';
 
         return self::layout($body);
