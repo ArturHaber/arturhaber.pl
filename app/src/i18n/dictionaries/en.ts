@@ -85,8 +85,8 @@ const en: Dictionary = {
     errorGeneric: 'The message could not be sent. Please try again or write to me directly by e-mail.',
     errorUnavailable: 'The form is temporarily unavailable. Please write to me directly by e-mail.',
     errorRecaptcha: 'We could not verify that you are human. Refresh the page and try again.',
-    privacyNote: {
-      text: 'I will use the form data only to reply to your message. Details in the',
+    consent: {
+      text: 'I have read the',
       link: 'Privacy policy',
     },
     recaptcha: {
@@ -97,6 +97,7 @@ const en: Dictionary = {
     },
     violations: {
       required: 'This field is required.',
+      consent: 'Please confirm you have read the Privacy policy.',
       too_short: 'The value is too short.',
       too_long: 'The value is too long.',
       invalid_email: 'Enter a valid e-mail address.',

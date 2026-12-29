@@ -4,7 +4,9 @@ import type { ContactMessage, ContactViolation } from '@/types/contact'
 
 const SEND_PATH = '/api/contact'
 
-async function send(message: ContactMessage & { website: string; locale: Locale; recaptchaToken: string | null }) {
+async function send(
+  message: ContactMessage & { consent: boolean; website: string; locale: Locale; recaptchaToken: string | null },
+) {
   const response = await fetch(SEND_PATH, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', accept: 'application/json' },

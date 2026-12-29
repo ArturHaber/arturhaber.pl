@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useRef, useState, type FormEvent } from 'react'
 import { CONTACT_LIMITS, validateContactMessage } from '@/_helpers/validateContactMessage'
 import type { Locale } from '@/types/common'
-import type { ContactField, ContactViolation, ContactViolationCode } from '@/types/contact'
+import type { ContactField, ContactViolation, ContactViolationCode, ContactViolationField } from '@/types/contact'
 import LINKS from '@/_helpers/links'
 import { getRecaptchaToken, isRecaptchaEnabled, loadRecaptcha } from '@/_helpers/client/recaptcha'
 import { ApiRequestError } from '@/_helpers/handleApiResponse'
@@ -14,7 +14,7 @@ import Button from '@/components/design-system/Button'
 import useContactFormAnimations from '@/components/contact/useContactFormAnimations'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
-type FieldErrors = Partial<Record<ContactField, ContactViolationCode>>
+type FieldErrors = Partial<Record<ContactViolationField, ContactViolationCode>>
 
 interface Props {
   locale: Locale
@@ -42,10 +42,10 @@ export default function ContactFormClient({ locale, title, labels }: Props) {
   const successRef = useContactFormAnimations(status === 'success')
 
   const focusFirstInvalid = (fieldErrors: FieldErrors) => {
-    const first = FIELDS.find((field) => fieldErrors[field.name])
+    const first = [...FIELDS.map((field) => field.name), 'consent' as const].find((name) => fieldErrors[name])
 
     if (first) {
-      ;(formRef.current?.elements.namedItem(first.name) as HTMLElement | null)?.focus()
+      ;(formRef.current?.elements.namedItem(first) as HTMLElement | null)?.focus()
     }
   }
 
@@ -67,9 +67,14 @@ export default function ContactFormClient({ locale, title, labels }: Props) {
       message: String(formData.get('message') ?? ''),
     }
     const validation = validateContactMessage(values)
+    const consent = formData.get('consent') === 'on'
+    const violations: ContactViolation[] = [
+      ...(validation.success ? [] : validation.violations),
+      ...(consent ? [] : [{ field: 'consent', code: 'required' } as const]),
+    ]
 
-    if (!validation.success) {
-      showViolations(validation.violations)
+    if (!validation.success || violations.length) {
+      showViolations(violations)
       return
     }
 
@@ -82,6 +87,7 @@ export default function ContactFormClient({ locale, title, labels }: Props) {
 
       await contactFormService.send({
         ...validation.data,
+        consent,
         website: String(formData.get('website') ?? ''),
         locale,
         recaptchaToken,
@@ -193,13 +199,34 @@ export default function ContactFormClient({ locale, title, labels }: Props) {
             <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <p className="mt-8 text-xs leading-relaxed text-ink-muted">
-            {labels.privacyNote.text}{' '}
-            <Link href={LINKS.PRIVACY[locale]} className="link-underline">
-              {labels.privacyNote.link}
-            </Link>
-            .
-          </p>
+          <div className="mt-8">
+            <div className="flex items-start gap-3">
+              <input
+                id="contact-consent"
+                name="consent"
+                type="checkbox"
+                required
+                disabled={isSending}
+                aria-invalid={errors.consent ? true : undefined}
+                aria-describedby={errors.consent ? 'contact-consent-error' : undefined}
+                className="mt-1 size-5 shrink-0 cursor-pointer accent-accent aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-danger"
+              />
+              <label htmlFor="contact-consent" className="text-sm leading-relaxed text-ink-muted">
+                {labels.consent.text}{' '}
+                <Link href={LINKS.PRIVACY[locale]} className="link-underline" target="_blank">
+                  {labels.consent.link}
+                </Link>
+                <span aria-hidden="true" className="ml-1 text-danger">
+                  *
+                </span>
+              </label>
+            </div>
+            {errors.consent && (
+              <p id="contact-consent-error" className="mt-2 text-sm text-danger">
+                {labels.violations.consent}
+              </p>
+            )}
+          </div>
 
           {isRecaptchaEnabled && (
             <p className="mt-2 text-xs leading-relaxed text-ink-muted">

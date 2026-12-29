@@ -20,7 +20,9 @@ export type ContactField = keyof ContactMessage
 
 export type ContactViolationCode = 'required' | 'too_short' | 'too_long' | 'invalid_email'
 
+export type ContactViolationField = ContactField | 'consent'
+
 export interface ContactViolation {
-  field: ContactField
+  field: ContactViolationField
   code: ContactViolationCode
 }

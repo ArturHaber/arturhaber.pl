@@ -83,9 +83,9 @@ const pl = {
     errorGeneric: 'Nie udało się wysłać wiadomości. Spróbuj ponownie albo napisz bezpośrednio na adres e-mail.',
     errorUnavailable: 'Formularz jest chwilowo niedostępny. Napisz bezpośrednio na adres e-mail.',
     errorRecaptcha: 'Nie udało się potwierdzić, że wiadomość wysyła człowiek. Odśwież stronę i spróbuj ponownie.',
-    privacyNote: {
-      text: 'Dane z formularza wykorzystam wyłącznie do odpowiedzi na wiadomość. Szczegóły w',
-      link: 'Polityce prywatności',
+    consent: {
+      text: 'Zapoznałem się z',
+      link: 'Polityką prywatności',
     },
     recaptcha: {
       text: 'Formularz jest chroniony przez reCAPTCHA. Obowiązują',
@@ -95,6 +95,7 @@ const pl = {
     },
     violations: {
       required: 'To pole jest wymagane.',
+      consent: 'Potwierdź zapoznanie się z Polityką prywatności.',
       too_short: 'Wpisana wartość jest zbyt krótka.',
       too_long: 'Wpisana wartość jest zbyt długa.',
       invalid_email: 'Podaj poprawny adres e-mail.',
