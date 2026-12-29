@@ -1,0 +1,29 @@
+- id: daily
+  title:
+    pl: Na co dzień
+    en: Daily stack
+  items: [React, Next.js, TypeScript, JavaScript, HTML, CSS, SCSS, Tailwind CSS, BEM]
+
+- id: craft
+  title:
+    pl: Warsztat
+    en: Craft
+  items: [WCAG, Responsive, Mobile First, Desktop First, Fluid design, {pl: Aplikacje SPA / MPA / PWA, en: SPA / MPA / PWA apps}, SEO, Core Web Vitals, GSAP, Design systems, SOLID, Storybook, Figma]
+
+- id: tooling
+  title:
+    pl: Narzędzia
+    en: Tooling
+  items: [Visual Studio Code, Herdr, Postman, Docker, Git, npm, Vite, Webpack, ESLint, Prettier, macOS, Linux]
+
+- id: backend
+  title:
+    pl: Okolice backendu
+    en: Around the backend
+  items: [REST API, Twig / Symfony, WordPress, PHP]
+
+- id: ai
+  title:
+    pl: Praca z AI
+    en: Working with AI
+  items: [Claude, Codex, GitHub Copilot, MCP, Skills, Rules, {pl: Testowanie aplikacji z AI, en: Testing apps with AI}]

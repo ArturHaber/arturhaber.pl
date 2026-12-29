@@ -1,0 +1,56 @@
+# Dates are ISO year-month strings, `endDate: null` means the position is current.
+# `company` is intentionally NOT returned by /api/experience (it is served by /api/employers,
+# which is closed to search engines), so employer names stay out of the indexed HTML.
+# DRAFT descriptions are placeholders to be rewritten from LinkedIn.
+- id: position-1
+  company:
+    pl: Openform design & digital studio
+    en: Openform design & digital studio
+  role:
+    pl: Frontend Developer
+    en: Frontend Developer
+  location:
+    pl: Kraków, Polska · praca hybrydowa
+    en: Kraków, Poland · hybrid
+  startDate: '2022-10'
+  endDate: null
+  description:
+    pl: Realizuję duże, wymagające projekty, w których kluczowe są skalowalność i wydajność. Pracuję z React, Next.js, TypeScript i Tailwind CSS, piszę style w SCSS oraz pracuję z szablonami Twig.
+    en: I work on large, challenging projects where scalability and performance are key, using React, Next.js, TypeScript and Tailwind CSS, SCSS and Twig templates.
+  technologies: [React, Next.js, TypeScript, Tailwind CSS, SCSS, Twig]
+
+- id: position-2
+  draft: true
+  company:
+    pl: Freelance
+    en: Freelance
+  role:
+    pl: Frontend Developer
+    en: Frontend Developer
+  location:
+    pl: Zdalnie
+    en: Remote
+  startDate: '2021-09'
+  endDate: '2022-09'
+  description:
+    pl: Realizowałem projekty frontendowe na zlecenie, od wdrożenia projektu graficznego po rozwój istniejących aplikacji.
+    en: I delivered frontend projects for clients, from implementing a design to developing existing applications.
+  technologies: [JavaScript, HTML, SCSS]
+
+- id: position-3
+  draft: true
+  company:
+    pl: ARRIS AGENCY
+    en: ARRIS AGENCY
+  role:
+    pl: Frontend Developer
+    en: Frontend Developer
+  location:
+    pl: Chorzów, Polska
+    en: Chorzów, Poland
+  startDate: '2021-02'
+  endDate: '2021-08'
+  description:
+    pl: Tworzenie responsywnych interfejsów użytkownika w JavaScript, Vue.js, HTML i CSS. Pierwsze komercyjne projekty, w których zacząłem pisać style w SCSS.
+    en: Building responsive user interfaces with JavaScript, Vue.js, HTML and CSS. My first commercial projects, where I started writing styles in SCSS.
+  technologies: [JavaScript, Vue.js, HTML, CSS, SCSS]

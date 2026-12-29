@@ -1,0 +1,36 @@
+fullName: Artur Haber
+role:
+  pl: Frontend Developer
+  en: Frontend Developer
+experienceSince: 2021
+
+# From the LinkedIn headline and about section.
+summary:
+  pl: Tworzę nowoczesne i interaktywne aplikacje internetowe.
+  en: I build modern and interactive web applications.
+
+about:
+  pl:
+    - Specjalizuję się w tworzeniu responsywnych i dynamicznych interfejsów użytkownika. Pracuję z nowoczesnymi technologiami webowymi, takimi jak JavaScript, TypeScript, React i Next.js, oraz z narzędziami do stylowania, w tym Tailwind CSS.
+    - Od pierwszej pracy stosuję metodykę BEM, aby kod pozostawał czytelny i skalowalny, a w części projektów pracuję także z szablonami Twig. Dbam o dostępność zgodną ze standardem WCAG oraz o responsywność, projektując w podejściu Mobile First i Desktop First oraz stosując fluid design.
+    - Obecnie realizuję duże, wymagające projekty, w których kluczowe są skalowalność i wydajność. Stale rozwijam umiejętności, śledząc najnowsze trendy w branży, dzięki czemu skutecznie odpowiadam na wyzwania technologiczne. Potrafię wykorzystywać AI w codziennej pracy, także do testowania aplikacji.
+  en:
+    - I specialize in developing responsive and dynamic user interfaces. My experience includes working with modern web technologies such as JavaScript, TypeScript, React, Next.js, and styling tools, including Tailwind CSS.
+    - I have used the BEM methodology since my first job to maintain code clarity and scalability, and I also work on projects using Twig templates. I care about accessibility in line with the WCAG standard and about responsiveness, working with Mobile First and Desktop First approaches and applying fluid design.
+    - Currently, I am involved in executing large, challenging projects where scalability and performance are key. I continuously develop my skills by keeping up with the latest trends in the industry, which enables me to effectively address technological challenges. I know how to use AI in my daily work, including for testing applications.
+
+currentFocus:
+  description:
+    pl: Pracuję jako Frontend Developer. Tworzę i rozwijam zarówno duże, jak i małe projekty, korzystając na co dzień z React, Next.js, TypeScript i Tailwind CSS.
+    en: I work as a Frontend Developer, building and maintaining both large and small projects with React, Next.js, TypeScript and Tailwind CSS.
+
+# Path inside app/public, e.g. { src: /img/artur-haber.webp, width: 1200, height: 1100 }. `null` until the file is provided.
+photo:
+  src: /img/artur-haber.webp
+  width: 1200
+  height: 1100
+
+# Path inside app/public, e.g. /files/artur-haber-cv.pdf. `null` until the file is provided.
+cv:
+  pl: null
+  en: null

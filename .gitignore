@@ -43,3 +43,8 @@ next-env.d.ts
 
 # local notes (not committed)
 *.local.md
+
+# php
+api/vendor/
+api/.env
+api/.env.local
