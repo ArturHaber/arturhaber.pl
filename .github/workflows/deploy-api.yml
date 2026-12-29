@@ -28,18 +28,17 @@ jobs:
         working-directory: api
         run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
-      - name: Upload over FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.OVH_FTP_HOST }}
-          username: ${{ secrets.OVH_FTP_USER }}
-          password: ${{ secrets.OVH_FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./api/
-          server-dir: ${{ secrets.OVH_FTP_DIR }}
-          exclude: |
-            **/.env
-            **/.env.*
-            **/README.md
-            **/.git*
-            **/.git*/**
+      - name: Upload over SSH (rsync)
+        env:
+          SSHPASS: ${{ secrets.OVH_FTP_PASSWORD }}
+          OVH_USER: ${{ secrets.OVH_FTP_USER }}
+          OVH_DIR: ${{ secrets.OVH_FTP_DIR }}
+          OVH_HOST: ssh.cluster030.hosting.ovh.net
+          OVH_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBu3VUeTannpAR61Co+9emflpiOIMsR+XlkB4rZSe66k
+        run: |
+          sudo apt-get install -y --no-install-recommends sshpass rsync
+          mkdir -p ~/.ssh
+          echo "$OVH_HOST $OVH_HOST_KEY" > ~/.ssh/known_hosts
+          rsync -rlptz --exclude='.env' --exclude='.env.*' --exclude='README.md' \
+            -e "sshpass -e ssh -o StrictHostKeyChecking=yes" \
+            api/ "$OVH_USER@$OVH_HOST:${OVH_DIR#/}"

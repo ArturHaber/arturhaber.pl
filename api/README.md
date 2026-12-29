@@ -41,7 +41,8 @@ api-arturhaber/          <- FTP directory (OVH_FTP_DIR, e.g. /www/api-arturhaber
 1. In the OVH panel add the `api.arturhaber.pl` multisite and point its root folder to `api-arturhaber/public`.
    `public/.ovhconfig` selects PHP 8.3; `public/.htaccess` routes every request to `index.php`.
 2. Create `api-arturhaber/.env` on the server from `.env.example` (`MAILER_DSN`, `RECAPTCHA_SECRET_KEY`, ...).
-3. Add the repository secrets `OVH_FTP_HOST`, `OVH_FTP_USER`, `OVH_FTP_PASSWORD` and `OVH_FTP_DIR`.
+3. Add the repository secrets `OVH_FTP_USER`, `OVH_FTP_PASSWORD` and `OVH_FTP_DIR` (the OVH shared FTP does not
+   support FTPS, so the workflow uploads with rsync over SSH to `ssh.cluster030.hosting.ovh.net`).
 4. A push to `main` that touches `api/` runs `.github/workflows/deploy-api.yml`: it installs the Composer
-   dependencies without dev packages and uploads `api/` over FTPS, skipping every `.env` file.
+   dependencies without dev packages and uploads `api/` with rsync over SSH, skipping every `.env` file.
 5. In Vercel set `API_URL=https://api.arturhaber.pl`.
