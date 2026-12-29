@@ -1,17 +1,21 @@
 'use client'
 
 import { useRef, useState, type FormEvent } from 'react'
-import { CONTACT_LIMITS, validateContactMessage } from '@api/contact/validateContactMessage'
-import type { ContactField, ContactViolation, ContactViolationCode } from '@api/types/contact'
+import { CONTACT_LIMITS, validateContactMessage } from '@/_helpers/validateContactMessage'
+import type { Locale } from '@/types/common'
+import type { ContactField, ContactViolation, ContactViolationCode } from '@/types/contact'
+import { getRecaptchaToken, isRecaptchaEnabled, loadRecaptcha } from '@/_helpers/client/recaptcha'
 import { ApiRequestError } from '@/_helpers/handleApiResponse'
 import { contactFormService } from '@/_services/client/contact_form.service'
 import type { Dictionary } from '@/i18n/dictionaries/pl'
+import Button from '@/components/design-system/Button'
 import useContactFormAnimations from '@/components/contact/useContactFormAnimations'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 type FieldErrors = Partial<Record<ContactField, ContactViolationCode>>
 
 interface Props {
+  locale: Locale
   title: string
   labels: Dictionary['form']
 }
@@ -28,7 +32,7 @@ const INPUT_CLASS =
 const toFieldErrors = (violations: ContactViolation[]): FieldErrors =>
   violations.reduce<FieldErrors>((errors, { field, code }) => ({ [field]: code, ...errors }), {})
 
-export default function ContactFormClient({ title, labels }: Props) {
+export default function ContactFormClient({ locale, title, labels }: Props) {
   const formRef = useRef<HTMLFormElement>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<FieldErrors>({})
@@ -72,7 +76,14 @@ export default function ContactFormClient({ title, labels }: Props) {
     setFormError(null)
 
     try {
-      await contactFormService.send({ ...validation.data, website: String(formData.get('website') ?? '') })
+      const recaptchaToken = await getRecaptchaToken()
+
+      await contactFormService.send({
+        ...validation.data,
+        website: String(formData.get('website') ?? ''),
+        locale,
+        recaptchaToken,
+      })
       setStatus('success')
       formRef.current?.reset()
     } catch (error) {
@@ -83,7 +94,11 @@ export default function ContactFormClient({ title, labels }: Props) {
 
       setStatus('error')
       setFormError(
-        error instanceof ApiRequestError && error.status === 503 ? labels.errorUnavailable : labels.errorGeneric,
+        error instanceof ApiRequestError && error.status === 503
+          ? labels.errorUnavailable
+          : error instanceof ApiRequestError && error.status === 403
+            ? labels.errorRecaptcha
+            : labels.errorGeneric,
       )
     }
   }
@@ -111,8 +126,18 @@ export default function ContactFormClient({ title, labels }: Props) {
           </button>
         </div>
       ) : (
-        <form ref={formRef} onSubmit={handleSubmit} noValidate className="mt-6" aria-describedby="contact-form-note">
+        <form
+          ref={formRef}
+          onSubmit={handleSubmit}
+          noValidate
+          className="mt-6"
+          aria-describedby="contact-form-note"
+          onFocus={() => void loadRecaptcha().catch(() => undefined)}
+        >
           <p id="contact-form-note" className="text-sm text-ink-muted">
+            <span aria-hidden="true" className="mr-1 text-danger">
+              *
+            </span>
             {labels.requiredNote}
           </p>
 
@@ -143,6 +168,9 @@ export default function ContactFormClient({ title, labels }: Props) {
                 <div key={field.name}>
                   <label htmlFor={inputId} className="eyebrow block">
                     {labels[field.name]}
+                    <span aria-hidden="true" className="ml-1 text-danger">
+                      *
+                    </span>
                   </label>
                   {field.type === 'textarea' ? (
                     <textarea {...commonProps} rows={6} className={`${INPUT_CLASS} resize-y`} />
@@ -158,23 +186,38 @@ export default function ContactFormClient({ title, labels }: Props) {
               )
             })}
           </div>
-
-          {/* Honeypot: hidden from people, filled in by naive bots. */}
-          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <div aria-hidden="true" className="sr-only">
             <label htmlFor="contact-website">{labels.honeypot}</label>
             <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <button
-            type="submit"
-            disabled={isSending}
-            className="group mt-10 inline-flex cursor-pointer items-center gap-3 bg-ink px-6 py-4 text-paper transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-60"
-          >
+          {isRecaptchaEnabled && (
+            <p className="mt-8 text-xs leading-relaxed text-ink-muted">
+              {labels.recaptcha.text}{' '}
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline"
+              >
+                {labels.recaptcha.privacy}
+              </a>{' '}
+              {labels.recaptcha.and}{' '}
+              <a
+                href="https://policies.google.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline"
+              >
+                {labels.recaptcha.terms}
+              </a>
+              .
+            </p>
+          )}
+
+          <Button type="submit" disabled={isSending} className="mt-10">
             {isSending ? labels.sending : labels.submit}
-            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
-          </button>
+          </Button>
         </form>
       )}
     </section>

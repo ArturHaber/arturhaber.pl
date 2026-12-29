@@ -1,4 +1,4 @@
-import type { ContactLink } from '@api/types/contact'
+import type { ContactLink } from '@/types/contact'
 
 interface Props {
   title: string

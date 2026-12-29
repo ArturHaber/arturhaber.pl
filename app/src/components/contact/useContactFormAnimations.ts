@@ -3,7 +3,6 @@
 import { useRef } from 'react'
 import { gsap, MOTION_OK, useGSAP } from '@/_helpers/client/gsap'
 
-/** Fades the success message in once the form has been sent. */
 export default function useContactFormAnimations(isSent: boolean) {
   const successRef = useRef<HTMLDivElement>(null)
 
