@@ -4,7 +4,6 @@ role:
   en: Frontend Developer
 experienceSince: 2021
 
-# From the LinkedIn headline and about section.
 summary:
   pl: Tworzę nowoczesne i interaktywne aplikacje internetowe.
   en: I build modern and interactive web applications.
@@ -24,13 +23,11 @@ currentFocus:
     pl: Pracuję jako Frontend Developer. Tworzę i rozwijam zarówno duże, jak i małe projekty, korzystając na co dzień z React, Next.js, TypeScript i Tailwind CSS.
     en: I work as a Frontend Developer, building and maintaining both large and small projects with React, Next.js, TypeScript and Tailwind CSS.
 
-# Path inside app/public, e.g. { src: /img/artur-haber.webp, width: 1200, height: 1100 }. `null` until the file is provided.
 photo:
   src: /img/artur-haber.webp
   width: 1200
   height: 1100
 
-# Path inside app/public, e.g. /files/artur-haber-cv.pdf. `null` until the file is provided.
 cv:
   pl: null
   en: null

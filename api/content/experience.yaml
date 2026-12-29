@@ -1,7 +1,3 @@
-# Dates are ISO year-month strings, `endDate: null` means the position is current.
-# `company` is intentionally NOT returned by /api/experience (it is served by /api/employers,
-# which is closed to search engines), so employer names stay out of the indexed HTML.
-# DRAFT descriptions are placeholders to be rewritten from LinkedIn.
 - id: position-1
   company:
     pl: Openform design & digital studio
