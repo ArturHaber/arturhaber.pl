@@ -1,4 +1,4 @@
-import type { Locale } from '@api/types/common'
+import type { Locale } from '@/types/common'
 
 const toDate = (yearMonth: string) => {
   const [year, month] = yearMonth.split('-').map(Number)
