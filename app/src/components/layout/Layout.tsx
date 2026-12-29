@@ -28,7 +28,7 @@ export default async function Layout({ locale, children }: Props) {
       <main id="content" tabIndex={-1} className="outline-none">
         {children}
       </main>
-      <Footer dictionary={dictionary} />
+      <Footer locale={locale} dictionary={dictionary} />
     </>
   )
 }

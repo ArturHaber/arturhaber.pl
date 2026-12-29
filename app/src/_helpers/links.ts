@@ -9,12 +9,17 @@ const LINKS = {
     pl: '/kontakt',
     en: '/en/contact',
   },
+  PRIVACY: {
+    pl: '/polityka-prywatnosci',
+    en: '/en/privacy-policy',
+  },
 } satisfies Record<string, Record<Locale, string>>
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://arturhaber.pl'
 
 const PL_SLUGS: Record<string, string> = {
   '/contact': '/kontakt',
+  '/privacy-policy': '/polityka-prywatnosci',
 }
 
 const INTERNAL_PATHS = Object.fromEntries(Object.entries(PL_SLUGS).map(([internal, pl]) => [pl, internal]))

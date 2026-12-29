@@ -1,9 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useRef, useState, type FormEvent } from 'react'
 import { CONTACT_LIMITS, validateContactMessage } from '@/_helpers/validateContactMessage'
 import type { Locale } from '@/types/common'
 import type { ContactField, ContactViolation, ContactViolationCode } from '@/types/contact'
+import LINKS from '@/_helpers/links'
 import { getRecaptchaToken, isRecaptchaEnabled, loadRecaptcha } from '@/_helpers/client/recaptcha'
 import { ApiRequestError } from '@/_helpers/handleApiResponse'
 import { contactFormService } from '@/_services/client/contact_form.service'
@@ -191,8 +193,16 @@ export default function ContactFormClient({ locale, title, labels }: Props) {
             <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
+          <p className="mt-8 text-xs leading-relaxed text-ink-muted">
+            {labels.privacyNote.text}{' '}
+            <Link href={LINKS.PRIVACY[locale]} className="link-underline">
+              {labels.privacyNote.link}
+            </Link>
+            .
+          </p>
+
           {isRecaptchaEnabled && (
-            <p className="mt-8 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-2 text-xs leading-relaxed text-ink-muted">
               {labels.recaptcha.text}{' '}
               <a
                 href="https://policies.google.com/privacy"
