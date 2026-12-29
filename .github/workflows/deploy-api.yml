@@ -28,7 +28,8 @@ jobs:
         working-directory: api
         run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
-      - name: Upload over SSH (rsync)
+      - name: Upload over SFTP
+        timeout-minutes: 10
         env:
           SSHPASS: ${{ secrets.OVH_FTP_PASSWORD }}
           OVH_USER: ${{ secrets.OVH_FTP_USER }}
@@ -36,9 +37,19 @@ jobs:
           OVH_HOST: ssh.cluster030.hosting.ovh.net
           OVH_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBu3VUeTannpAR61Co+9emflpiOIMsR+XlkB4rZSe66k
         run: |
-          sudo apt-get install -y --no-install-recommends sshpass rsync
+          sudo apt-get install -y --no-install-recommends sshpass
           mkdir -p ~/.ssh
           echo "$OVH_HOST $OVH_HOST_KEY" > ~/.ssh/known_hosts
-          rsync -rlptz --exclude='.env' --exclude='.env.*' --exclude='README.md' \
-            -e "sshpass -e ssh -o StrictHostKeyChecking=yes" \
-            api/ "$OVH_USER@$OVH_HOST:${OVH_DIR#/}"
+          cat > batch.txt <<EOF
+          -mkdir ${OVH_DIR#/}
+          cd ${OVH_DIR#/}
+          lcd api
+          put -r public
+          put -r src
+          put -r content
+          put -r vendor
+          put composer.json
+          put composer.lock
+          EOF
+          sed -i 's/^ *//' batch.txt
+          sshpass -e sftp -v -o ConnectTimeout=20 -o PreferredAuthentications=password -o StrictHostKeyChecking=yes -b batch.txt "$OVH_USER@$OVH_HOST"
