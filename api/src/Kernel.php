@@ -97,6 +97,11 @@ final class Kernel
 
         [$message, $violations] = ContactMessage::fromInput($input);
 
+        if (($input['consent'] ?? false) !== true) {
+            $violations[] = ['field' => 'consent', 'code' => 'required'];
+            $message = null;
+        }
+
         if ($message === null) {
             JsonResponse::error(422, 'Unprocessable Content', 'Some fields are invalid.', $violations);
         }
